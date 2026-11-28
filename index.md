@@ -1,6 +1,6 @@
 # Privacy Policy for NativeKey
 
-**Last updated: 2026-11-15**
+**Last updated: 2026-11-28**
 
 **Contact:** nativekey.support@gmail.com
 
@@ -19,7 +19,7 @@ NativeKey is a keyboard input method. It lets you type into other apps, provides
 - NativeKey AI uses a random installation identifier and short-lived authentication token. The backend keeps technical metadata for security, quota, reliability, and cost accounting. It is not designed to keep your normal typing content as long-term history.
 - Clipboard text is used for incoming translation or similar AI flows only when you start that flow.
 - Protected contexts such as passwords, banking apps, and similar sensitive fields disable AI, clipboard-based AI flows, suggestions, and local learning where designed.
-- NativeKey supports optional one-time purchases and the NativeKey AI Pro subscription through Google Play Billing.
+- Starting with NativeKey 1.0.6, Gemini Nano and bring-your-own-key (BYOK) access are free in NativeKey. Nano requires a compatible device. BYOK requires your own API key, and your provider may charge for usage. NativeKey AI Pro is currently unavailable for new subscriptions.
 - Google Play handles payment transactions. NativeKey does not receive or store payment-card numbers, bank-account details, or full payment credentials.
 - NativeKey stores local purchase-entitlement information on the device. For NativeKey AI Pro, the backend also retains limited server-side entitlement metadata needed for verification and access control.
 - Purchase tokens are not stored in NativeKey’s local entitlement preferences. For NativeKey AI Pro subscription verification, the app may send the Google Play purchase token over HTTPS to the NativeKey backend; the backend uses it transiently for Google Play verification and does not intentionally persist the raw token.
@@ -39,7 +39,7 @@ NativeKey is a third-party Android keyboard. When enabled in Android system sett
 - optionally learn frequently used words, correction choices, and word pairs on your device;
 - optionally help you write, rewrite, translate, or understand text;
 - use supported on-device AI, a cloud AI provider that you configure with your own key, or the NativeKey AI managed cloud service when available;
-- offer optional one-time purchases through Google Play.
+- check previous purchases through Google Play.
 
 Android displays a standard warning when any third-party keyboard is enabled. NativeKey is designed so that normal typing does not call AI services and protected fields use a privacy-safe keyboard mode.
 
@@ -101,7 +101,7 @@ Android or Google system services may download, update, prepare, or manage the o
 
 NativeKey does not receive your prompt through a NativeKey server.
 
-Ownership of an On-device AI purchase does not determine whether a particular device technically supports Gemini Nano.
+Starting with version 1.0.6, using Gemini Nano on a compatible device requires no purchase.
 
 ### 2.6 Privacy-safe and protected contexts
 
@@ -229,14 +229,13 @@ For requests concerning data held by a cloud AI provider, use that provider’s 
 
 ### 3.3 Google Play Billing
 
-NativeKey uses Google Play Billing for optional one-time purchases and for the NativeKey AI Pro subscription.
+NativeKey uses Google Play Billing to check previous Lifetime purchases and NativeKey AI Pro subscriptions.
 
 When Billing features are used, NativeKey communicates with Google Play to:
 
 - connect to the Google Play Billing service;
 - retrieve available one-time products and subscription products;
 - retrieve localized product, base-plan, and offer information;
-- start a purchase flow after your action;
 - receive purchase updates;
 - acknowledge eligible completed purchases;
 - query active one-time purchases and subscriptions;
@@ -269,7 +268,8 @@ BYOK cloud AI features require an API key obtained directly from the selected pr
 - Saved keys are hidden in the NativeKey interface.
 - NativeKey does not intentionally send your API key to a NativeKey-operated server.
 - A key is sent only to the selected provider as required for an HTTPS AI request.
-- You can remove saved keys under `Settings → Connect your AI`.
+- You can remove saved keys under `Settings → AI access & setup`.
+- Switching to Gemini Nano keeps your saved cloud API keys on this device. Nano does not use them. If you switch back to a cloud provider, you can use its saved key again.
 - Removing a key stops future NativeKey requests to that provider unless a new key is saved.
 
 Treat API keys like passwords. You are responsible for use, limits, and billing associated with your provider account.
@@ -295,16 +295,13 @@ NativeKey does not send clipboard text to an AI provider in the background witho
 
 ## 6. Google Play purchases and subscriptions
 
-### 6.1 Purchase types
+### 6.1 Current access and previous purchases
 
-NativeKey supports two independent optional one-time purchase products:
+Starting with NativeKey 1.0.6, Gemini Nano and bring-your-own-key (BYOK) access are free in NativeKey. Nano requires a compatible device. BYOK requires your own API key, and your provider may charge for usage.
 
-- **On-device AI Lifetime**;
-- **BYOK Lifetime**, relating to use of your own supported AI-provider API key.
+**On-device AI Lifetime** and **BYOK Lifetime** were previously sold as separate one-time purchases. Google Play may still return records of these purchases when NativeKey checks or restores purchase history.
 
-NativeKey also offers **NativeKey AI Pro**, a Google Play subscription for the NativeKey-managed AI service. The Lifetime products and NativeKey AI Pro are independent entitlements.
-
-Prices are supplied by Google Play in localized form. NativeKey does not hardcode or calculate your payment details.
+NativeKey AI Pro is currently unavailable for new subscriptions. Existing subscriptions, where applicable, are verified separately from Lifetime purchases.
 
 ### 6.2 Information received from Google Play
 
@@ -500,10 +497,9 @@ You can:
 - avoid all AI by not starting an AI action;
 - remove saved cloud-provider API keys;
 - clear learned suggestions;
-- choose whether to purchase either independent one-time product;
-- choose whether to subscribe to NativeKey AI Pro;
+- use Gemini Nano on a compatible device or use a supported BYOK provider with your own key, free in NativeKey starting with version 1.0.6;
 - manage or cancel an active NativeKey AI Pro subscription through Google Play;
-- choose not to start purchase or restore actions;
+- choose whether to restore previous purchases;
 - disable or switch away from NativeKey in Android system settings;
 - clear app data;
 - uninstall NativeKey.
@@ -552,7 +548,7 @@ NativeKey includes in-app Privacy & Safety information explaining that:
 - NativeKey AI can send the requested text through a NativeKey-operated backend to the configured inference provider and may retain privacy-safe technical metadata plus a short-lived idempotency response cache;
 - protected fields disable AI and clipboard reading where designed;
 - learned suggestions can be cleared in NativeKey settings;
-- optional purchases are handled through Google Play;
+- purchase verification and restoration are handled through Google Play;
 - NativeKey does not receive payment-card or bank-account details;
 - pending purchases are not recorded as purchased;
 - eligible purchases can be restored through a current Google Play query.
